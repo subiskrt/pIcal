@@ -31,3 +31,15 @@ function Reload()
   SKIN:Bang('!UpdateMeter', '*')
   SKIN:Bang('!Redraw')
 end
+
+function Toggle()
+  local active = SKIN:GetVariable('ActiveDot', '1')
+  -- choose the opposite click macro, expand variables, then bang it
+  local macro
+  if tonumber(active) == 1 then
+    macro = SKIN:ReplaceVariables('#ClickDot2#')
+  else
+    macro = SKIN:ReplaceVariables('#ClickDot1#')
+  end
+  SKIN:Bang(macro)
+end
