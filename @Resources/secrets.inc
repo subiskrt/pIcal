@@ -23,3 +23,9 @@ IcsUrl=#IcsUrl1#
 
 ; Optional: Default header title (tabs skin will override on click/boot sync)
 HeaderTitle=#TabName1#
+
+; --- Refresh Every x minutes
+RefreshEveryMins=10
+
+; --- Auto-switch tabs every N minutes (carousel)
+CarouselEveryMins=1
