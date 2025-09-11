@@ -5,6 +5,7 @@
 
 ; Optional: If Python isn't on PATH, set a full path:
 ; PythonExe=C:\Users\you\AppData\Local\Programs\Python\Python312\python.exe
+PythonExe=py
 
 ; --- Required: Your calendars (paste your own ICS links) ---
 ; --- IcsUrl1 is also the url for the single calendar skin

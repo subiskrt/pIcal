@@ -25,6 +25,7 @@ import sys
 import pytz
 from icalendar import Calendar
 import recurring_ical_events
+from typing import Optional
 
 # ===================== USER SETTINGS =====================
 # Your iCal URL (Google Calendar public/secret iCal link) is set at runtime
@@ -129,11 +130,35 @@ def resolve_ics_url() -> str:
     env = os.environ.get("ICS_URL", "").strip()
     return env
 
+def resolve_out_path() -> Path:
+    """
+    Choose output .inc path:
+      1) --out "<path>" (relative paths are resolved under @Resources)
+      2) ENV RM_OUTPUT_INC
+      3) default: @Resources\calendar.inc
+    """
+    args = sys.argv[1:]
+    # CLI flag
+    if "--out" in args:
+        i = args.index("--out")
+        if i + 1 < len(args):
+            p = Path(args[i + 1])
+            return p if p.is_absolute() else (HERE / p)
+    # ENV
+    env = os.environ.get("RM_OUTPUT_INC", "").strip()
+    if env:
+        p = Path(env)
+        return p if p.is_absolute() else (HERE / p)
+    # default
+    return HERE / "calendar.inc"
+
+
 def main() -> None:
-    outp = Path(OUTPUT_INC_PATH)
+    outp = resolve_out_path()
     outp.parent.mkdir(parents=True, exist_ok=True)
 
     ics_url = resolve_ics_url()
+
     if not ics_url:
         write_error_inc(outp, "ICS_URL is not set", 'Pass --ics "<url>" from the INI or set ENV ICS_URL.')
         print("pIcal: ICS_URL not set", file=sys.stderr)
