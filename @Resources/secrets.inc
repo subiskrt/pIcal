@@ -8,13 +8,13 @@ PythonExe=py
 
 ; --- Required: Your calendars (paste your own ICS links) ---
 ; --- IcsUrl1 is also the url for the single calendar skin
-IcsUrl1=https://calendar.google.com/calendar/ical/m0uaov3fit2cp7oceh842gq1l6n2a563%40import.calendar.google.com/public/basic.ics
-IcsUrl2=https://calendar.google.com/calendar/ical/subito.parrot%40gmail.com/public/basic.ics
+IcsUrl1=https://cantonbecker.com/astronomy-calendar/astrocal.ics
+IcsUrl2=https://public-holidays.dteoh.com/all.ics
 
 ; --- Tab display names (shown in the header when each tab is active) ---
 ; --- TabName1 is also the name for the single calendar skin
-TabName1=Uni
-TabName2=Events
+TabName1=Astronomy
+TabName2=Aus Public Holidays
 
 ; --- Initial URL used by single-calendar skin / first load default ---
 ; Usually the first calendar; change if you want a different default.
